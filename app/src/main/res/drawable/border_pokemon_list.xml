@@ -1,0 +1,12 @@
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Background color inside the box -->
+    <solid android:color="#FFFFFF"/>
+
+    <!-- Border color and thickness -->
+    <stroke
+        android:color="#000000"
+        android:width="2dp" />
+
+    <!-- Rounded corners -->
+    <corners android:radius="16dp"/>
+</shape>
