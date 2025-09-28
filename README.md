@@ -13,7 +13,7 @@ The Pokémon List App is designed to help users browse Pokémon easily, explore 
 
 ### Home Screen
 - Displays Pokémon in **vertical list** or **grid view**.
-- Sort by alphabet or other attributes.
+- Sort by alphabet.
 - Each Pokémon displays:
   - Name
   - Image
