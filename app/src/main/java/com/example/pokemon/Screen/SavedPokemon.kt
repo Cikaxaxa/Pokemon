@@ -19,6 +19,7 @@ class SavedPokemon : AppCompatActivity() {
     private lateinit var loadingOverlay: LinearLayout
     private lateinit var progressBar: ProgressBar
     private lateinit var recyclerView: RecyclerView
+    private lateinit var emptyMessage: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -49,8 +50,23 @@ class SavedPokemon : AppCompatActivity() {
             setPadding(16, 16, 16, 16)
         }
 
+        emptyMessage = TextView(this).apply {   // <-- initialize the empty message
+            text = "No saved Pokémon"
+            textSize = 18f
+            setTextColor(Color.BLACK)
+            gravity = Gravity.CENTER
+            visibility = TextView.GONE // hide by default
+            layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            ).apply {
+                topMargin = 32
+            }
+        }
+
         contentLayout.addView(toolbar)
         contentLayout.addView(recyclerView)
+        contentLayout.addView(emptyMessage)
         rootLayout.addView(contentLayout)
 
         loadingOverlay = LinearLayout(this).apply {
@@ -81,8 +97,22 @@ class SavedPokemon : AppCompatActivity() {
 
         val onItemTap: (PokemonSavedList) -> Unit = { pokemon -> }
 
-        pokemonSavedAdapter = PokemonSavedAdapter(savedList, onItemTap)
+        pokemonSavedAdapter = PokemonSavedAdapter(savedList, onItemTap) {
+            // This runs when the adapter list becomes empty
+            emptyMessage.visibility = TextView.VISIBLE
+            recyclerView.visibility = RecyclerView.GONE
+        }
         recyclerView.adapter = pokemonSavedAdapter
+
+        // Show empty message if list is empty
+        if (savedList.isEmpty()) {
+            emptyMessage.visibility = TextView.VISIBLE
+            recyclerView.visibility = RecyclerView.GONE
+        } else {
+            emptyMessage.visibility = TextView.GONE
+            recyclerView.visibility = RecyclerView.VISIBLE
+        }
+
         loadingOverlay.visibility = LinearLayout.GONE
     }
 }

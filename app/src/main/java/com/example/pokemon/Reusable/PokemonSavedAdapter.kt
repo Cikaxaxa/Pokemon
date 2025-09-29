@@ -14,7 +14,8 @@ import com.squareup.picasso.Picasso
 
 class PokemonSavedAdapter(
     private var pokemonList: List<PokemonSavedList>,
-    private val onItemClick: (PokemonSavedList) -> Unit // Add this parameter to the constructor
+    private val onItemClick: (PokemonSavedList) -> Unit,
+    private val onListEmpty: () -> Unit
 ) : RecyclerView.Adapter<PokemonSavedAdapter.PokemonViewHolder>() {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): PokemonViewHolder {
@@ -130,15 +131,17 @@ class PokemonSavedAdapter(
         holder.iconButton.setOnClickListener {
             val storage = StorageUtil(holder.itemView.context)
             if (storage.isPokemonSaved(pokemon.name)) {
-                // Remove from storage
                 storage.removePokemon(pokemon.name)
 
-                // Remove from the list and notify adapter
                 val mutableList = pokemonList.toMutableList()
-                mutableList.removeAt(position)  // Remove the current Pokémon
-                updateList(mutableList)         // Update the adapter's list
+                mutableList.removeAt(position)
+                updateList(mutableList)
 
-                // Optional popup
+                // Check if list is empty now
+                if (mutableList.isEmpty()) {
+                    onListEmpty()   // <-- call the callback
+                }
+
                 CustomPopupDialog(
                     holder.itemView.context,
                     title = "Remove Favorite",
@@ -148,7 +151,6 @@ class PokemonSavedAdapter(
             } else {
                 storage.savePokemon(PokemonSavedList(pokemon.name, pokemon.imageUrl, pokemon.url))
                 holder.iconButton.setColorFilter(Color.YELLOW)
-
                 CustomPopupDialog(
                     holder.itemView.context,
                     title = "Add Favorite",
@@ -157,6 +159,7 @@ class PokemonSavedAdapter(
                 ) {}.show()
             }
         }
+
 
 
         holder.itemView.setOnClickListener {
