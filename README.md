@@ -10,19 +10,21 @@ The Pokémon List App is designed to help users browse Pokémon easily, explore 
 - **Online mode:** Fetches data from the PokeAPI and keeps it **in-memory** for fast access.  
 - **Offline mode:** Uses hardcoded Pokémon data stored in the app, fully functional without an internet connection.
 
-
 ### Home Screen
 - Displays Pokémon in **vertical list** or **grid view**.
-- Sort by alphabet or other attributes.
+- Sort by alphabet.
 - Each Pokémon displays:
   - Name
   - Image
   - Type(s)
+  - **Star button** to mark/unmark as favourite
 - Tap a Pokémon to view detailed **abilities** and stats.
+- **Favourite Pokémon are saved immediately** when the star button is tapped.
 
 ### Favourite Pokémon
-- Mark Pokémon as **favourite** to access them later in a dedicated section.
-- Unfavourited Pokémon are **removed from the UI** immediately.
+- Access all favourited Pokémon in a dedicated section.
+- Pokémon can be unfavourited by toggling the star button.
+- Changes are reflected immediately in the UI.
 
 ### Offline Mode
 - Uses **hardcoded Pokémon data** stored in the app.
